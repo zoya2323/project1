@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoya Ahmed — Senior Product Manager</title>
+<meta name="description" content="Profile of Zoya Ahmed, Senior Product Manager specializing in fintech and data-driven platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --ink:#12201C;
+    --pine:#1F3B34;
+    --pine-2:#284B42;
+    --pine-light:#3C6659;
+    --paper:#F6F2E8;
+    --paper-dim:#ECE4D2;
+    --paper-line:rgba(18,32,28,0.10);
+    --brass:#B8894A;
+    --brass-light:#D9AE73;
+    --text:#1B2422;
+    --text-muted:#5B655F;
+    --text-on-dark:#EFE9D9;
+    --text-on-dark-muted:#A9B8B0;
+    --shadow:0 10px 30px rgba(18,32,28,0.10);
+    --shadow-lg:0 20px 50px rgba(18,32,28,0.16);
+    --nav-w:230px;
+    --radius:14px;
+    --ease:cubic-bezier(.22,.68,.32,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  img,svg{display:block; max-width:100%;}
+  section{position:relative;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;
+    height:1px;
+    background:var(--brass);
+    display:inline-block;
+  }
+
+  .container{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 48px;
+  }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s var(--ease), transform .8s var(--ease);
+  }
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  .reveal-delay-1.in-view{transition-delay:.08s;}
+  .reveal-delay-2.in-view{transition-delay:.16s;}
+  .reveal-delay-3.in-view{transition-delay:.24s;}
+  .reveal-delay-4.in-view{transition-delay:.32s;}
+
+  /* ============ NAV (DOSSIER TABS) ============ */
+  .nav-toggle{
+    position:fixed;
+    top:18px;
+    right:18px;
+    z-index:200;
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    border:1px solid var(--paper-line);
+    background:var(--paper);
+    box-shadow:var(--shadow);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    flex-direction:column;
+    gap:5px;
+  }
+  .nav-toggle span{
+    width:18px; height:2px; background:var(--ink); border-radius:2px;
+    transition:transform .3s var(--ease), opacity .3s var(--ease);
+  }
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .dossier-nav{
+    position:fixed;
+    top:0; left:0;
+    width:var(--nav-w);
+    height:100vh;
+    background:var(--pine);
+    color:var(--text-on-dark);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:36px 30px;
+    z-index:150;
+  }
+  .nav-brand{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .nav-brand .seal{width:38px; height:38px;}
+  .nav-brand-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--text-on-dark-muted);
+    margin-top:6px;
+  }
+
+  .nav-list{display:flex; flex-direction:column; gap:2px; margin-top:56px;}
+  .nav-list li{position:relative;}
+  .nav-list a{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    padding:11px 4px;
+    font-size:14.5px;
+    color:var(--text-on-dark-muted);
+    transition:color .3s var(--ease), padding-left .3s var(--ease);
+    border-left:2px solid transparent;
+    padding-left:12px;
+  }
+  .nav-list a .idx{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--brass-light);
+    opacity:.8;
+  }
+  .nav-list a:hover{color:var(--paper); padding-left:18px;}
+  .nav-list li.active a{
+    color:var(--paper);
+    border-left-color:var(--brass);
+    font-weight:500;
+  }
+
+  .nav-foot{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--text-on-dark-muted);
+    line-height:1.7;
+  }
+  .nav-foot a{border-bottom:1px solid rgba(169,184,176,.3); transition:border-color .25s;}
+  .nav-foot a:hover{border-color:var(--brass-light); color:var(--brass-light);}
+
+  /* ============ MAIN ============ */
+  main{margin-left:var(--nav-w);}
+
+  /* ---- HERO ---- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:80px 0 60px;
+    background:
+      radial-gradient(ellipse 900px 500px at 82% 12%, rgba(184,137,74,0.10), transparent 60%),
+      var(--paper);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero-kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 68px);
+    line-height:1.04;
+    font-weight:600;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--brass);
+  }
+  .hero-role{
+    margin-top:22px;
+    font-size:19px;
+    color:var(--pine);
+    font-weight:500;
+    font-family:'Fraunces',serif;
+  }
+  .hero-desc{
+    margin-top:18px;
+    max-width:46ch;
+    color:var(--text-muted);
+    font-size:16.5px;
+  }
+  .hero-actions{
+    margin-top:36px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:.05em;
+    padding:14px 26px;
+    border-radius:100px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--pine); color:var(--paper);}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); background:var(--ink);}
+  .btn-ghost{border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{transform:translateY(-3px); background:var(--ink); color:var(--paper);}
+
+  .hero-portrait{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .portrait-frame{
+    width:100%;
+    max-width:360px;
+    position:relative;
+    animation:float 7s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+  }
+  .seal-badge{
+    position:absolute;
+    bottom:-6px;
+    right:-6px;
+    width:104px;
+    height:104px;
+    transition:transform .5s var(--ease);
+  }
+  .portrait-frame:hover .seal-badge{transform:rotate(18deg) scale(1.05);}
+
+  /* ---- SECTION HEADERS ---- */
+  .section{padding:120px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(30px,3.6vw,42px); font-weight:600;}
+
+  /* ---- ABOUT ---- */
+  .about{background:var(--paper-dim); border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line);}
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.5fr; gap:60px;}
+  .about-stat-list{display:flex; flex-direction:column; gap:28px;}
+  .stat{border-left:2px solid var(--brass); padding-left:18px;}
+  .stat .num{font-family:'Fraunces',serif; font-size:34px; font-weight:600; color:var(--pine);}
+  .stat .label{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.06em; color:var(--text-muted); text-transform:uppercase; margin-top:4px;}
+  .about-body p{font-size:17px; color:var(--text); margin:0 0 18px;}
+  .about-body p:last-child{margin-bottom:0;}
+  .about-body strong{color:var(--pine); font-weight:600;}
+
+  /* ---- EXPERIENCE ---- */
+  .timeline{position:relative;}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:29px;
+    top:8px;
+    bottom:8px;
+    width:2px;
+    background:linear-gradient(to bottom, var(--brass), var(--paper-line) 92%);
+  }
+  .exp-item{
+    position:relative;
+    padding-left:74px;
+    margin-bottom:52px;
+  }
+  .exp-item:last-child{margin-bottom:0;}
+  .exp-node{
+    position:absolute;
+    left:14px;
+    top:6px;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--brass);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 0 6px var(--paper);
+  }
+  .exp-node img,.exp-node svg{width:100%; height:100%; border-radius:50%;}
+  .exp-card{
+    background:#fff;
+    border:1px solid var(--paper-line);
+    border-radius:var(--radius);
+    padding:32px 34px;
+    box-shadow:var(--shadow);
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+  }
+  .exp-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow-lg);
+    border-color:var(--brass-light);
+  }
+  .exp-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .exp-role{font-size:21px; font-weight:600;}
+  .exp-company{color:var(--pine); font-weight:500; font-family:'Fraunces',serif; font-size:16.5px; margin-top:2px;}
+  .exp-meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--text-muted);
+    white-space:nowrap;
+    background:var(--paper-dim);
+    padding:6px 12px;
+    border-radius:100px;
+  }
+  .exp-list{margin-top:18px; display:flex; flex-direction:column; gap:10px;}
+  .exp-list li{
+    position:relative;
+    padding-left:20px;
+    color:var(--text-muted);
+    font-size:15.5px;
+  }
+  .exp-list li::before{
+    content:"";
+    position:absolute;
+    left:0; top:9px;
+    width:6px; height:6px;
+    border-radius:1px;
+    background:var(--brass);
+    transform:rotate(45deg);
+  }
+
+  /* ---- EDUCATION ---- */
+  .education{background:var(--paper-dim); border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line);}
+  .edu-card{
+    display:flex;
+    gap:30px;
+    align-items:center;
+    background:#fff;
+    border:1px solid var(--paper-line);
+    border-radius:var(--radius);
+    padding:36px;
+    box-shadow:var(--shadow);
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .edu-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg);}
+  .edu-logo{width:88px; height:88px; flex:none;}
+  .edu-degree{font-size:22px; font-weight:600;}
+  .edu-school{color:var(--pine); font-family:'Fraunces',serif; font-size:16.5px; margin-top:4px;}
+  .edu-meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--text-muted);
+    margin-top:10px;
+  }
+  .edu-honors{margin-top:14px; color:var(--text-muted); font-size:15px;}
+
+  /* ---- SKILLS ---- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:34px 48px;
+  }
+  .skill-group h3{
+    font-size:15px;
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--brass);
+    font-weight:500;
+    margin-bottom:16px;
+  }
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    font-size:14px;
+    padding:9px 16px;
+    border-radius:100px;
+    border:1px solid var(--paper-line);
+    background:#fff;
+    color:var(--text);
+    transition:transform .3s var(--ease), background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .chip:hover{
+    transform:translateY(-3px);
+    background:var(--pine);
+    color:var(--paper);
+    border-color:var(--pine);
+  }
+
+  /* ---- CONTACT ---- */
+  .contact{
+    background:var(--ink);
+    color:var(--text-on-dark);
+    padding:130px 0 70px;
+  }
+  .contact .eyebrow{color:var(--brass-light);}
+  .contact .eyebrow::before{background:var(--brass-light);}
+  .contact h2{
+    color:var(--paper);
+    font-size:clamp(32px,5vw,54px);
+    max-width:14ch;
+  }
+  .contact-desc{color:var(--text-on-dark-muted); max-width:50ch; margin-top:20px; font-size:16.5px;}
+  .contact-links{
+    margin-top:44px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .contact-link{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 24px;
+    border:1px solid rgba(239,233,217,0.18);
+    border-radius:100px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13.5px;
+    transition:transform .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+  }
+  .contact-link:hover{
+    transform:translateY(-3px);
+    background:var(--brass);
+    border-color:var(--brass);
+    color:var(--ink);
+  }
+  .footer-bottom{
+    margin-top:100px;
+    padding-top:26px;
+    border-top:1px solid rgba(239,233,217,0.12);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--text-on-dark-muted);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1080px){
+    .container{padding:0 34px;}
+    .hero-grid{grid-template-columns:1fr; text-align:left;}
+    .hero-portrait{justify-content:flex-start; margin-top:10px;}
+    .portrait-frame{max-width:280px;}
+    .about-grid{grid-template-columns:1fr; gap:36px;}
+    .about-stat-list{flex-direction:row; flex-wrap:wrap;}
+    .stat{flex:1 1 160px;}
+  }
+
+  @media (max-width:900px){
+    :root{--nav-w:0px;}
+    main{margin-left:0;}
+    .nav-toggle{display:flex;}
+    .dossier-nav{
+      transform:translateX(-100%);
+      transition:transform .45s var(--ease);
+      width:280px;
+      box-shadow:var(--shadow-lg);
+    }
+    .dossier-nav.open{transform:translateX(0);}
+    .section{padding:88px 0;}
+    .hero{padding-top:120px; min-height:auto;}
+  }
+
+  @media (max-width:640px){
+    .container{padding:0 22px;}
+    .exp-item{padding-left:56px;}
+    .timeline::before{left:19px;}
+    .exp-node{left:4px; width:28px; height:28px;}
+    .exp-card{padding:24px 20px;}
+    .exp-top{flex-direction:column; align-items:flex-start;}
+    .skills-grid{grid-template-columns:1fr;}
+    .edu-card{flex-direction:column; align-items:flex-start; text-align:left;}
+    .hero-actions{width:100%;}
+    .btn{flex:1; justify-content:center;}
+    .contact-links{flex-direction:column;}
+    .contact-link{justify-content:center;}
+    .footer-bottom{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="dossier-nav" id="dossierNav">
+    <div>
+      <div class="nav-brand">
+        <svg class="seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="none" stroke="#D9AE73" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="40" fill="#D9AE73" opacity="0.12"/>
+          <text x="50" y="60" text-anchor="middle" font-family="Fraunces, serif" font-size="34" fill="#D9AE73">ZA</text>
+        </svg>
+        Zoya
+        </div>
+      <div class="nav-brand-sub">Product &amp; Platform</div>
+
+      <ul class="nav-list" id="navList">
+        <li class="active"><a href="#index"><span class="idx">01</span>Index</a></li>
+        <li><a href="#profile"><span class="idx">02</span>Profile</a></li>
+        <li><a href="#experience"><span class="idx">03</span>Experience</a></li>
+        <li><a href="#education"><span class="idx">04</span>Education</a></li>
+        <li><a href="#skills"><span class="idx">05</span>Skills</a></li>
+        <li><a href="#contact"><span class="idx">06</span>Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-foot">
+      Mumbai, India<br>
+      <a href="https://www.linkedin.com/in/zoya23" target="_blank" rel="noopener">linkedin.com/in/zoya23</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section id="index" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker reveal">Dossier — 01 / Index</div>
+          <h1 class="reveal reveal-delay-1">Zoya Ahmed —<br><em>building products</em><br>people trust with<br>their money.</h1>
+          <div class="hero-role reveal reveal-delay-2">Senior Product Manager, Payments &amp; Platform</div>
+          <p class="hero-desc reveal reveal-delay-2">Eight years turning ambiguous fintech problems into shipped, measurable products — from 0→1 launches to platforms now used by millions of transactions a month.</p>
+          <div class="hero-actions reveal reveal-delay-3">
+            <a href="#experience" class="btn btn-primary">View experience</a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="hero-portrait reveal reveal-delay-2">
+          <div class="portrait-frame">
+            <svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="400" height="460" rx="18" fill="#1F3B34"/>
+              <circle cx="200" cy="180" r="150" fill="#284B42"/>
+              <path d="M200 90 C250 90 280 130 280 180 C280 225 255 255 225 268 L225 300 C270 312 320 342 336 400 L64 400 C80 342 130 312 175 300 L175 268 C145 255 120 225 120 180 C120 130 150 90 200 90 Z" fill="#F6F2E8"/>
+              <path d="M120 180 C120 130 150 90 200 90 C250 90 280 130 280 180 C280 190 279 199 277 208 C265 165 235 138 200 138 C165 138 135 165 123 208 C121 199 120 190 120 180 Z" fill="#12201C"/>
+              <circle cx="200" cy="180" r="150" fill="none" stroke="#D9AE73" stroke-width="1" opacity="0.5"/>
+            </svg>
+            <svg class="seal-badge" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="56" fill="#B8894A"/>
+              <circle cx="60" cy="60" r="56" fill="none" stroke="#F6F2E8" stroke-width="2"/>
+              <circle cx="60" cy="60" r="47" fill="none" stroke="#F6F2E8" stroke-width="1" stroke-dasharray="2 4"/>
+              <text x="60" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="#F6F2E8">SENIOR</text>
+              <text x="60" y="76" text-anchor="middle" font-family="Fraunces, serif" font-size="20" fill="#F6F2E8">PM</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE / ABOUT ================= -->
+    <section id="profile" class="section about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">02 — Profile</div>
+          <h2>A little about how I work.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-stat-list reveal reveal-delay-1">
+            <div class="stat">
+              <div class="num">8+</div>
+              <div class="label">Years in product</div>
+            </div>
+            <div class="stat">
+              <div class="num">3</div>
+              <div class="label">Companies, fintech &amp; SaaS</div>
+            </div>
+            <div class="stat">
+              <div class="num">40+</div>
+              <div class="label">A/B tests shipped</div>
+            </div>
+          </div>
+
+          <div class="about-body reveal reveal-delay-2">
+            <p>I'm a product manager who likes the unglamorous middle of building things: the discovery calls, the messy data, the fifteenth version of a flow before it finally clicks. I've spent most of my career in <strong>payments and fintech</strong>, where the stakes of getting an interaction wrong are real, and the reward for getting it right is quiet trust.</p>
+            <p>My approach leans on <strong>evidence over opinion</strong> — I'd rather run a small experiment than debate a mockup for an hour. I've led cross-functional pods of engineers, designers and analysts, and I care as much about how a team works together as what it ships.</p>
+            <p>Outside of roadmaps, I mentor early-career PMs, read too much about behavioural economics, and am slowly working through every filter coffee place in Mumbai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience" class="section experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">03 — Experience</div>
+          <h2>Where I've built things.</h2>
+        </div>
+
+        <div class="timeline">
+
+          <div class="exp-item reveal">
+            <div class="exp-node">
+              <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="30,3 54,16 54,44 30,57 6,44 6,16" fill="#1F3B34"/>
+                <text x="30" y="37" text-anchor="middle" font-family="Fraunces, serif" font-size="20" fill="#D9AE73">CF</text>
+              </svg>
+            </div>
+            <div class="exp-card">
+              <div class="exp-top">
+                <div>
+                  <div class="exp-role">Senior Product Manager, Payments Platform</div>
+                  <div class="exp-company">Cedarline Financial</div>
+                </div>
+                <div class="exp-meta">2022 — Present · Mumbai</div>
+              </div>
+              <ul class="exp-list">
+                <li>Led the redesign of the core payments dashboard, cutting transaction-dispute resolution time by 38%.</li>
+                <li>Shipped a fraud-risk scoring feature now adopted by 40+ enterprise clients within two quarters.</li>
+                <li>Built and mentored a cross-functional pod of 6 engineers and 2 designers.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="exp-item reveal">
+            <div class="exp-node">
+              <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="30" r="27" fill="#284B42"/>
+                <path d="M30 3 A27 27 0 0 1 30 57 Z" fill="#B8894A"/>
+                <text x="30" y="37" text-anchor="middle" font-family="Fraunces, serif" font-size="18" fill="#F6F2E8">V</text>
+              </svg>
+            </div>
+            <div class="exp-card">
+              <div class="exp-top">
+                <div>
+                  <div class="exp-role">Product Manager, Growth</div>
+                  <div class="exp-company">Verto Technologies</div>
+                </div>
+                <div class="exp-meta">2019 — 2022 · Bengaluru</div>
+              </div>
+              <ul class="exp-list">
+                <li>Owned the onboarding funnel, lifting activation rate from 52% to 71% through iterative experimentation.</li>
+                <li>Partnered with data science to launch a personalization engine that raised week-4 retention by 19%.</li>
+                <li>Ran 30+ A/B tests and established the team's first formal experimentation framework.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="exp-item reveal">
+            <div class="exp-node">
+              <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="52" height="52" rx="12" fill="#12201C"/>
+                <path d="M16 34 Q16 24 26 24 Q28 18 36 19 Q44 20 44 28 Q50 29 50 35 Q50 40 44 40 L20 40 Q16 40 16 34 Z" fill="#D9AE73"/>
+              </svg>
+            </div>
+            <div class="exp-card">
+              <div class="exp-top">
+                <div>
+                  <div class="exp-role">Associate Product Manager</div>
+                  <div class="exp-company">Nimbus Analytics</div>
+                </div>
+                <div class="exp-meta">2017 — 2019 · Pune</div>
+              </div>
+              <ul class="exp-list">
+                <li>Launched the company's first self-serve reporting module, reducing support tickets by 25%.</li>
+                <li>Coordinated with four regional sales teams to prioritise a roadmap for SMB clients across APAC.</li>
+                <li>Wrote the product's first customer research playbook, still in use by the team today.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education" class="section education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">04 — Education</div>
+          <h2>Where it started.</h2>
+        </div>
+
+        <div class="edu-card reveal reveal-delay-1">
+          <svg class="edu-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 5 L92 22 V52 C92 76 74 92 50 96 C26 92 8 76 8 52 V22 Z" fill="#1F3B34"/>
+            <path d="M50 14 L84 28 V52 C84 71 70 84 50 88 C30 84 16 71 16 52 V28 Z" fill="none" stroke="#D9AE73" stroke-width="1.5"/>
+            <text x="50" y="60" text-anchor="middle" font-family="Fraunces, serif" font-size="30" fill="#D9AE73">K</text>
+          </svg>
+          <div>
+            <div class="edu-degree">B.Tech, Information Systems</div>
+            <div class="edu-school">Kingsford University of Technology</div>
+            <div class="edu-meta">2013 — 2017</div>
+            <div class="edu-honors">Graduated with distinction · Dean's List (2015, 2016) · Founding member, Product &amp; Design Society</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="section skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">05 — Skills</div>
+          <h2>The toolkit.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal reveal-delay-1">
+            <h3>Product &amp; Strategy</h3>
+            <div class="chip-row">
+              <span class="chip">Roadmapping</span>
+              <span class="chip">Discovery</span>
+              <span class="chip">0→1 Launches</span>
+              <span class="chip">Pricing Strategy</span>
+              <span class="chip">OKRs</span>
+            </div>
+          </div>
+          <div class="skill-group reveal reveal-delay-2">
+            <h3>Data &amp; Research</h3>
+            <div class="chip-row">
+              <span class="chip">SQL</span>
+              <span class="chip">A/B Testing</span>
+              <span class="chip">Mixpanel</span>
+              <span class="chip">Amplitude</span>
+              <span class="chip">User Interviews</span>
+            </div>
+          </div>
+          <div class="skill-group reveal reveal-delay-3">
+            <h3>Leadership</h3>
+            <div class="chip-row">
+              <span class="chip">Cross-functional Leadership</span>
+              <span class="chip">Stakeholder Management</span>
+              <span class="chip">Mentoring</span>
+            </div>
+          </div>
+          <div class="skill-group reveal reveal-delay-4">
+            <h3>Tools</h3>
+            <div class="chip-row">
+              <span class="chip">Figma</span>
+              <span class="chip">Jira</span>
+              <span class="chip">Notion</span>
+              <span class="chip">Looker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="eyebrow reveal">06 — Contact</div>
+        <h2 class="reveal reveal-delay-1">Let's build something worth trusting.</h2>
+        <p class="contact-desc reveal reveal-delay-2">Open to product leadership roles, advisory work, and conversations about fintech, growth, and good team culture.</p>
+
+        <div class="contact-links reveal reveal-delay-3">
+          <a class="contact-link" href="mailto:zoya.ahmed@example.com">zoya.ahmed@example.com</a>
+          <a class="contact-link" href="https://www.linkedin.com/in/zoya23" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="contact-link" href="tel:+911234567890">+91 12345 67890</a>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Zoya Ahmed. All rights reserved.</span>
+          <span>Mumbai, India</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  // ---------- Mobile nav toggle ----------
+  const navToggle = document.getElementById('navToggle');
+  const dossierNav = document.getElementById('dossierNav');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('open');
+    dossierNav.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-list a').forEach(a => {
+    a.addEventListener('click', () => {
+      navToggle.classList.remove('open');
+      dossierNav.classList.remove('open');
+    });
+  });
+
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ---------- Active nav tab on scroll ----------
+  const sections = document.querySelectorAll('main section[id]');
+  const navItems = document.querySelectorAll('.nav-list li');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector(`.nav-list a[href="#${id}"]`);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        navItems.forEach(li => li.classList.remove('active'));
+        link.parentElement.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4, rootMargin: '-10% 0px -60% 0px' });
+  sections.forEach(sec => navObserver.observe(sec));
+</script>
+
+</body>
+</html>
